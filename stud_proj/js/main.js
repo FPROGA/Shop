@@ -1,5 +1,4 @@
-import { chooseLocation } from "./components/location.js";
-import {renderPage } from "./components/createCards.js";
+
 import { filterCards } from "./components/filter.js";
 import { getCards } from "./components/card.js";
 import {sortCards } from "./components/priceSort.js";
@@ -10,20 +9,22 @@ import { getAccordion } from "./components/accordion.js";
 import { getTooltips } from "./components/tippy.js";
 import { sliderCards } from "./components/slider.js";
 import { getPagination } from "./components/pagination.js";
+import { chooseLocation } from "./components/location.js";
 
 
 window.addEventListener('DOMContentLoaded', async () => {
-    chooseLocation();
-    displayMenu();
-    const cards = await getCards();
-    getPagination(cards);
-    filterCards(cards);
-    sortCards(cards);
-    basket();
-    setupFormValidation();
-    getAccordion();
-    getTooltips();
-    sliderCards(cards);
-    
+   displayMenu();
+  setupFormValidation();
+  getAccordion();
+  getTooltips();
+  basket();
+
+  const cards = await getCards();
+
+  chooseLocation(cards);
+  getPagination(cards);
+  filterCards(cards);
+  sortCards(cards);
+  sliderCards(cards);
 });
 

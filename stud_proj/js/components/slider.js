@@ -1,12 +1,14 @@
 export async function sliderCards(cards) {
-    const newCards = cards.filter(card => card.goodsOfDay === true);
-    const products_list = document.querySelector('.day-products__list.swiper-wrapper');
-    products_list.innerHTML = '';
-    
-    newCards.forEach(card => {
-        const liEl = document.createElement('li');
-        liEl.classList.add('day-products__item', 'swiper-slide');
-        liEl.innerHTML = `
+  const newCards = cards.filter((card) => card.goodsOfDay === true);
+  const products_list = document.querySelector(
+    ".day-products__list.swiper-wrapper"
+  );
+  products_list.innerHTML = "";
+
+  newCards.forEach((card) => {
+    const liEl = document.createElement("li");
+    liEl.classList.add("day-products__item", "swiper-slide");
+    liEl.innerHTML = `
         <div class="product-card product-card--small">
             <div class="product-card__visual">
                <img class="product-card__img" src="${card.image}" height="436" width="290" alt="Изображение товара">
@@ -41,28 +43,26 @@ export async function sliderCards(cards) {
                      </div>
             </div>
         `;
-        products_list.append(liEl);
-    });
+    products_list.append(liEl);
+  });
 
-    const swiper = new Swiper('.day-products__slider.swiper', {
-        direction: 'horizontal',
-        slidesPerView: 'auto',
-        spaceBetween: 20,
-        freeMode: true,
-        centeredSlides: false,
-        navigation: {
-            nextEl: '.day-products__navigation-btn--next',
-            prevEl: '.day-products__navigation-btn--prev',
-        },
-        breakpoints: { 
-          768: {
-              slidesPerView: 2,
-          },
-          1024: {
-              slidesPerView: 3,
-          }
-        }
-        
-    });
-    
+  new Swiper(".day-products__slider.swiper", {
+    direction: "horizontal",
+    slidesPerView: "auto",
+    spaceBetween: 20,
+    freeMode: true,
+    centeredSlides: false,
+    navigation: {
+      nextEl: ".day-products__navigation-btn--next",
+      prevEl: ".day-products__navigation-btn--prev",
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 3,
+      },
+    },
+  });
 }

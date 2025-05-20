@@ -1,24 +1,36 @@
 import { renderPage } from "./createCards.js";
-export async function getPagination(cards) {
-    const items_per_pages=6;
-    console.log("вызов есть");
-    const amount_of_pages = cards.length/items_per_pages;
-    const catalog = document.querySelector('.catalog__pagination');
-    for (let i = 1; i< amount_of_pages+1; i++) {
-        const liEl = document.createElement('li');
-        liEl.innerHTML = `
-        <li class="catalog__pagination-item">
-            <button class="catalog__pagination-link">${i}</button>
-        </li>`;
-        catalog.appendChild(liEl);
+
+export function getPagination(cards) {
+  
+  const items_per_page = 6;
+  const catalogPagination = document.querySelector(".catalog__pagination");
+  catalogPagination.innerHTML = "";
+
+  const totalPages = Math.ceil(cards.length / items_per_page);
+  
+  for (let i = 1; i <= totalPages; i++) {
+    const liEl = document.createElement("li");
+    liEl.classList.add("catalog__pagination-item");
+    liEl.innerHTML = `
+      <button class="catalog__pagination-link" data-page="${i}">
+        ${i}
+      </button>
+    `;
+    catalogPagination.appendChild(liEl);
+  }
+
+  renderPage(cards.slice(0, items_per_page));
+
+  catalogPagination.addEventListener("click", (e) => {
+    if (e.target.classList.contains("catalog__pagination-link")) {
+      const pageNum = parseInt(e.target.dataset.page);
+      const start = (pageNum - 1) * items_per_page;
+      const end = start + items_per_page;
+      renderPage(cards.slice(start, end));
+
+      document.querySelectorAll(".catalog__pagination-link").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.page) === pageNum);
+      });
     }
-    renderPage(cards.slice(0, items_per_pages));
-    const buttons = document.querySelectorAll('.catalog__pagination-link');
-        buttons.forEach((but, i) => {
-            but.addEventListener('click', (e) =>{
-                const start = i * items_per_pages;
-                const end = start + items_per_pages;
-                renderPage(cards.slice(start, end));
-            });
-        });
+  });
 }

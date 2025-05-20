@@ -1,13 +1,13 @@
-export async function renderPage(cards){
-    const catalog = document.querySelector('.catalog__list');
-    catalog.innerHTML = '';
-      cards.forEach(card => {
-        const liEl = document.createElement('li');
-        liEl.classList.add('product-card');
-        liEl.dataset.moscow = card.availability.moscow;
-        liEl.dataset.orenburg = card.availability.orenburg;
-        liEl.dataset.saintpetersburg = card.availability.saintPetersburg;
-        liEl.innerHTML = `
+export async function renderPage(cards) {
+  const catalog = document.querySelector(".catalog__list");
+  catalog.innerHTML = "";
+  cards.forEach((card) => {
+    const liEl = document.createElement("li");
+    liEl.classList.add("product-card");
+    liEl.dataset.moscow = card.availability.moscow;
+    liEl.dataset.orenburg = card.availability.orenburg;
+    liEl.dataset.saintpetersburg = card.availability.saintPetersburg;
+    liEl.innerHTML = `
         <div class="product-card__visual">
            <img class="product-card__img" src= "${card.image}" height="436" width="290" alt="Изображение товара">
             <div class="product-card__more">
@@ -41,8 +41,6 @@ export async function renderPage(cards){
                  </div>
         
         `;
-        catalog.append(liEl);
-    });
-    
-   
+    catalog.append(liEl);
+  });
 }

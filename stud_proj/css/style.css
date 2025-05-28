@@ -789,47 +789,47 @@ button.swiper-pagination-bullet {
   background-color: transparent !important;
 }
 
-.tippy-backdrop {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  background-color: #333;
-  border-radius: 50%;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transition: all cubic-bezier(0.46, 0.1, 0.52, 0.98);
-  width: calc(110% + 32px);
-  z-index: -1;
-}
+/* Удалите все стили .tippy-backdrop и .tippy-tooltip */
+/* Они не нужны для стандартных тултипов */
 
-.tippy-backdrop[data-state=hidden] {
-  opacity: 0;
-}
-
-.tippy-backdrop:after {
-  content: "";
-  float: left;
-  padding-top: 100%;
-}
-
-.tippy-backdrop + .tippy-content {
-  transition-property: opacity;
-  will-change: opacity;
-}
-
-.tippy-backdrop + .tippy-content[data-state=hidden] {
-  opacity: 0;
-}
-
-.tippy-content {
-  padding: 16px 8px;
-}
-
-.tippy-box[data-theme~=lightwhite] {
-  background-color: #FFFFFF;
-  color: #000000;
-  box-shadow: 0 10px 60px 0 rgba(72, 72, 72, 0.1);
+/* Базовый стиль тултипа */
+.tippy-box {
+  background: #fff; /* Белый фон */
+  color: #333; /* Цвет текста */
   border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  max-width: 300px;
+}
+
+/* Стрелка тултипа */
+.tippy-box[data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: #fff; /* Цвет стрелки */
+}
+
+/* Контент тултипа (ваш кастомный HTML) */
+.tippy-content {
+  padding: 0; /* Убираем стандартный padding */
+}
+
+/* Ваши кастомные стили для содержимого */
+.tooltip__content {
+  padding: 12px;
+}
+
+.tooltip__text {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.tooltip__list {
+  margin: 0;
+  padding-left: 15px;
+}
+
+.tooltip__item {
+  margin-bottom: 4px;
 }
 
 /* Global */
@@ -2338,10 +2338,13 @@ button {
 /*# sourceMappingURL=style.css.map */
 .tippy-box {
   background-color: rgb(148, 144, 144);
-  color: #ffffff;
+  color: #000000;
   border-radius: 4px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   padding: 10px;
   width: 200px;
 }
-
+.tippy-box {
+  background: rgb(145, 142, 142) !important; /* Яркий цвет для теста */
+  color: #000!important;
+}

@@ -1,7 +1,6 @@
 import { renderPage } from "./createCards.js";
 
 export function getPagination(cards) {
-  
   const items_per_page = 6;
   const catalogPagination = document.querySelector(".catalog__pagination");
   catalogPagination.innerHTML = "";

@@ -1,4 +1,4 @@
-import { getPagination } from "./pagination";
+import { getPagination } from "./pagination.js";
 
 export function chooseLocation(cards) {
   const locationCity = document.querySelector(".location__city");
@@ -7,9 +7,10 @@ export function chooseLocation(cards) {
   
   sublinks.forEach((item) => {
     item.addEventListener("click", (e) => {
-        e.preventDefault();
+      e.preventDefault();
       e.stopPropagation();
       let cityKey = "";
+      console.log(e.currentTarget.textContent);
       if (e.currentTarget.textContent === "Оренбург") {
         locationCityName.textContent = "Оренбург";
         cityKey = "orenburg";
@@ -22,14 +23,14 @@ export function chooseLocation(cards) {
       }
       
       locationCity.classList.remove("location__city--active");
-      
       const newCards = cards.filter(card => card.availability[cityKey] > 0);
+            console.log(newCards);
       getPagination(newCards);
     });
   });
   
   locationCity.addEventListener("click", (e) => {
-     e.stopPropagation();
+    e.stopPropagation();
     locationCity.classList.toggle("location__city--active");
   });
 }

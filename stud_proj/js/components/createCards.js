@@ -1,6 +1,10 @@
 export async function renderPage(cards) {
   const catalog = document.querySelector(".catalog__list");
   catalog.innerHTML = "";
+  if (!cards || cards.length === 0) {
+    catalog.innerHTML = `<p class="empty-message">Товаров не найдено</p>`;
+    return;
+  }
   cards.forEach((card) => {
     const liEl = document.createElement("li");
     liEl.classList.add("product-card");

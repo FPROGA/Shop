@@ -1926,7 +1926,7 @@ button {
   top: 0;
   right: 0;
   transform: translate(9px, calc(-100% - 8px));
-  display: none;
+  display: block;
 }
 .tooltip__text {
   font-size: 12px;
@@ -2345,6 +2345,5 @@ button {
   width: 200px;
 }
 .tippy-box {
-  background: rgb(145, 142, 142) !important; /* Яркий цвет для теста */
   color: #000!important;
 }

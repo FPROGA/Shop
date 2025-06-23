@@ -6,7 +6,7 @@ export function getPagination(cards) {
   catalogPagination.innerHTML = "";
 
   const totalPages = Math.ceil(cards.length / items_per_page);
-  
+
   for (let i = 1; i <= totalPages; i++) {
     const liEl = document.createElement("li");
     liEl.classList.add("catalog__pagination-item");
@@ -27,7 +27,7 @@ export function getPagination(cards) {
       const end = start + items_per_page;
       renderPage(cards.slice(start, end));
 
-      document.querySelectorAll(".catalog__pagination-link").forEach(btn => {
+      document.querySelectorAll(".catalog__pagination-link").forEach((btn) => {
         btn.classList.toggle("active", parseInt(btn.dataset.page) === pageNum);
       });
     }

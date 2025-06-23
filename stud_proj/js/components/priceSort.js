@@ -1,4 +1,5 @@
 import { getPagination } from "./pagination.js";
+import { getTooltips } from "./tippy.js";
 
 export async function sortCards(cards) {
   const selectElement = document.querySelector(".catalog__sort-select");
@@ -16,5 +17,6 @@ export async function sortCards(cards) {
       sortedCards.sort((a, b) => b.rating - a.rating);
     }
     getPagination(sortedCards);
+    getTooltips();
   });
 }

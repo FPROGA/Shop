@@ -1,19 +1,18 @@
 export function getTooltips() {
+  document.querySelectorAll("[data-tippy-root]").forEach((el) => el.remove());
   const cardElements = document.querySelectorAll(".product-card");
 
-const cards = Array.from(cardElements).map(cardElement => ({
-  element: cardElement, 
-  availability: {
-    moscow: cardElement.dataset.moscow,
-    orenburg: cardElement.dataset.orenburg,
-    saintPetersburg: cardElement.dataset.saintPetersburg
-  }
-  
-}));
-  cards.forEach(card => {
+  const cards = Array.from(cardElements).map((cardElement) => ({
+    element: cardElement,
+    availability: {
+      moscow: cardElement.dataset.moscow,
+      orenburg: cardElement.dataset.orenburg,
+      saintPetersburg: cardElement.dataset.saintPetersburg,
+    },
+  }));
+  cards.forEach((card) => {
     const tooltipButton = card.element.querySelector(".tooltip__btn");
-    console.log(card.availability);
-  
+
     if (!tooltipButton) {
       console.error("Кнопка тултипа не найдена в карточке:", card);
       return;
@@ -37,13 +36,25 @@ const cards = Array.from(cardElements).map(cardElement => ({
           <span class="tooltip__text">Наличие товара по городам:</span>
           <ul class="tooltip__list">
             <li class="tooltip__item">
-              <span class="tooltip__text">Москва: <span class="tooltip__count">${card.availability.moscow ===undefined? 0: card.availability.moscow}</span></span>
+              <span class="tooltip__text">Москва: <span class="tooltip__count">${
+                card.availability.moscow === undefined
+                  ? 0
+                  : card.availability.moscow
+              }</span></span>
             </li>
             <li class="tooltip__item">
-              <span class="tooltip__text">Оренбург: <span class="tooltip__count">${card.availability.orenburg===undefined? 0: card.availability.orenburg} </span></span>
+              <span class="tooltip__text">Оренбург: <span class="tooltip__count">${
+                card.availability.orenburg === undefined
+                  ? 0
+                  : card.availability.orenburg
+              } </span></span>
             </li>
             <li class="tooltip__item">
-              <span class="tooltip__text">Санкт-Петербург: <span class="tooltip__count">${card.availability.saintPetersburg===undefined? 0: card.availability.saintPetersburg}</span></span>
+              <span class="tooltip__text">Санкт-Петербург: <span class="tooltip__count">${
+                card.availability.saintPetersburg === undefined
+                  ? 0
+                  : card.availability.saintPetersburg
+              }</span></span>
             </li>
           </ul>
         </div>`,
